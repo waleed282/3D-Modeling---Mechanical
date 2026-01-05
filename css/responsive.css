@@ -1,0 +1,33 @@
+@media only screen and (min-width: 100px) and (max-width: 1920px) {}
+@media only screen and (min-width: 100px) and (max-width: 1550px) {
+   body {
+    zoom: .8;
+}
+}
+@media only screen and (min-width: 100px) and (max-width: 1366px) {
+}
+@media only screen and (min-width: 100px) and (max-width: 1200px) {
+body {
+    zoom: .7;
+}
+}
+@media only screen and (min-width: 100px) and (max-width: 1023px) {
+    body {
+        zoom: .6;
+    }
+}
+@media only screen and (min-width: 100px) and (max-width: 991px) {
+
+}
+@media only screen and (min-width: 100px) and (max-width: 767px) {
+
+
+}
+@media only screen and (min-width: 100px) and (max-width: 475px) {
+
+}
+@media only screen and (min-width: 100px) and (max-width: 450px) {}
+@media only screen and (min-width: 100px) and (max-width: 375px) {
+
+}
+@media only screen and (min-width: 100px) and (max-width: 350px) {}
