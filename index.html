@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="overflow-x: hidden;">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -10,24 +10,22 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://atugatran.github.io/FontAwesome6Pro/css/all.min.css">
-    <link rel="preload" href="MADEGentle.woff2" as="font" type="font/woff2" crossorigin>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
-    <title>Constraction</title>
+    <title>3D Modeling & Mechanical Solutions</title>
 </head>
-
 <body>
     <!-- Header-Start -->
     <header class="main-header">
         <div class="container-fluid">
             <div class="row align-items-center">
-                <div class="col-lg-3">
+                <div class="col-xl-3 col-lg-2 col-8">
                     <div class="header-logo">
-                        <img src="images/header-logo.png" alt="">
+                        <a href="#"><img src="images/header-logo.png" alt="Logo"></a>
                     </div>
                 </div>
-                <div class="col-lg-6">
+                <div class="col-xl-6 col-lg-7 d-none d-lg-block">
                     <div class="header-nav">
                         <nav>
                             <ul class="list-items">
@@ -50,23 +48,59 @@
                         </nav>
                     </div>
                 </div>
-                <div class="col-lg-3">
-                    <div class="header-social">
+                <div class="col-xl-3 col-lg-3 col-4 text-end">
+                    <div class="header-social d-none d-lg-block">
                         <ul class="social-list">
-                            <li><a href=""><i class="fa-brands fa-facebook-f"></i></a></li>
-                            <li><a href=""><i class="fa-brands fa-x-twitter"></i></a></li>
-                            <li><a href=""><i class="fa-brands fa-instagram"></i></a></li>
+                            <li><a href="" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+                            <li><a href="" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a></li>
+                            <li><a href="" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
                         </ul>
                     </div>
+                    <!-- Mobile Hamburger Toggle -->
+                    <button class="mobile-nav-toggle d-inline-flex d-lg-none" id="mobileNavToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+                        <span class="hamburger-bar"></span>
+                        <span class="hamburger-bar"></span>
+                        <span class="hamburger-bar"></span>
+                    </button>
                 </div>
             </div>
         </div>
     </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+        <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+        <div class="mobile-nav-content">
+            <div class="mobile-nav-header">
+                <div class="mobile-logo">
+                    <img src="images/header-logo.png" alt="Logo">
+                </div>
+                <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <ul class="mobile-nav-list">
+                <li><a href="#" class="mobile-nav-link">HOME</a></li>
+                <li><a href="#" class="mobile-nav-link">ABOUT US</a></li>
+                <li><a href="#" class="mobile-nav-link">SERVICES</a></li>
+                <li><a href="#" class="mobile-nav-link">PORTFOLIO</a></li>
+                <li><a href="#" class="mobile-nav-link">CONTACT US</a></li>
+            </ul>
+            <div class="mobile-nav-social">
+                <ul class="social-list">
+                    <li><a href="" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+                    <li><a href="" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a></li>
+                    <li><a href="" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
     <!-- Banner-Sec -->
     <section class="banner-sec">
         <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-6">
+            <div class="row align-items-center">
+                <div class="col-lg-6 col-md-12">
                     <div class="hero-content">
                         <h1>
                             Precision <span class="main-word"> 3D Models</span> for Innovative Solutions and Seamless Design
@@ -80,21 +114,22 @@
                         </div>
                     </div>
                 </div>
-                <div class="offset-lg-1 col-lg-5">
+                <div class="offset-lg-1 col-lg-5 col-md-12">
                     <div class="hero-img">
-                        <img src="images/hero-image.png" alt="">
+                        <img src="images/hero-image.png" alt="Precision 3D Models">
                     </div>
                 </div>
             </div>
         </div>
     </section>
     <!-- Banner-Sec-End -->
+
     <!-- quality sec -->
     <section class="quality-sec">
         <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-4">
-                    <div class="quality-inner">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="quality-inner h-100">
                         <div class="model-img">
                             <img src="images/Vector-1.png" alt="">
                         </div>
@@ -104,8 +139,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4">
-                    <div class="quality-inner">
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="quality-inner h-100">
                         <div class="model-img">
                             <img src="images/Vector-2.png" alt="">
                         </div>
@@ -115,8 +150,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4">
-                    <div class="quality-inner">
+                <div class="col-lg-4 col-md-12 col-12">
+                    <div class="quality-inner h-100">
                         <div class="model-img">
                             <img src="images/Vector-3.png" alt="">
                         </div>
@@ -129,18 +164,19 @@
             </div>
         </div>
     </section>
+
     <!-- about-us -->
     <section class="about-us">
         <div class="container-fluid">
             <div class="row">
                 <div class="col-lg-12">
                     <div class="about-us-img">
-                        <img src="images/about-us.png" alt="">
+                        <img src="images/about-us.png" alt="About Us">
                     </div>
                 </div>
             </div>
-            <div class="row mt-5    ">
-                <div class="col-lg-5 ">
+            <div class="row mt-4 mt-lg-5 align-items-center">
+                <div class="col-lg-5 col-md-12">
                     <div class="about-us-inner">
                         <h5>ABOUT US</h5>
                         <h2>Driven by Innovation, Focused on Precision</h2>
@@ -152,11 +188,11 @@
                         </div>
                     </div>
                 </div>
-                <div class="offset-lg-2 col-lg-5">
+                <div class="offset-lg-2 col-lg-5 col-md-12 mt-4 mt-lg-0">
                     <div class="about-accordian">
                         <div class="accordion accordion-flush" id="accordionFlushExample">
                             <div class="accordion-item">
-                                <h2 class="accordion-header">
+                                <h2 class="accordion-header" id="flush-headingOne">
                                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                         data-bs-target="#flush-collapseOne" aria-expanded="false"
                                         aria-controls="flush-collapseOne">
@@ -164,31 +200,31 @@
                                     </button>
                                 </h2>
                                 <div id="flush-collapseOne" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordionFlushExample">
+                                    aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
                                     <div class="accordion-body">Lorem ipsum dolor sit amet, consec tetur adipiscing
                                         elit. Nullam non lacusin. Donec est velit, condimentum vitae tempor eget,
                                         pretium et massa. Integero velit dui, lacinia non turpis at, lobortis tincidunt
                                         risus. Donec pharetra odio a nibh sagittis, et elementum orci finibus. In
                                         pretium dui id turpis male suadan tempor quis vel orci. Donec nisi erat, aliquet
-                                        et male suada. </div>
+                                        et male suada.</div>
                                 </div>
                             </div>
                             <div class="accordion-item">
-                                <h2 class="accordion-header">
+                                <h2 class="accordion-header" id="flush-headingTwo">
                                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                         data-bs-target="#flush-collapseTwo" aria-expanded="false"
                                         aria-controls="flush-collapseTwo">
-                                        Our Vision
+                                        Our Mission
                                     </button>
                                 </h2>
                                 <div id="flush-collapseTwo" class="accordion-collapse collapse"
-                                    data-bs-parent="#accordionFlushExample">
+                                    aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
                                     <div class="accordion-body">Lorem ipsum dolor sit amet, consec tetur adipiscing
                                         elit. Nullam non lacusin. Donec est velit, condimentum vitae tempor eget,
                                         pretium et massa. Integero velit dui, lacinia non turpis at, lobortis tincidunt
                                         risus. Donec pharetra odio a nibh sagittis, et elementum orci finibus. In
                                         pretium dui id turpis male suadan tempor quis vel orci. Donec nisi erat, aliquet
-                                        et male suada. </div>
+                                        et male suada.</div>
                                 </div>
                             </div>
                         </div>
@@ -197,28 +233,30 @@
             </div>
         </div>
     </section>
+
+    <!-- counter-section -->
     <section class="counter-section">
         <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-3">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6 col-6">
                     <div class="counter-box">
                         <h2 class="counter" data-target="15">15 <sub> TH</sub></h2>
                         <p>Years of Excellence</p>
                     </div>
                 </div>
-                <div class="col-lg-3">
+                <div class="col-lg-3 col-md-6 col-6">
                     <div class="counter-box">
                         <h2 class="counter" data-target="2500">0<span>+</span></h2>
                         <p>Projects Delivered</p>
                     </div>
                 </div>
-                <div class="col-lg-3">
+                <div class="col-lg-3 col-md-6 col-6">
                     <div class="counter-box">
                         <h2 class="counter" data-target="50">0<span>+</span></h2>
                         <p>Materials Available</p>
                     </div>
                 </div>
-                <div class="col-lg-3">
+                <div class="col-lg-3 col-md-6 col-6">
                     <div class="counter-box">
                         <h2 class="counter" data-target="1250">0 <span>+</span></h2>
                         <p>Happy Clients</p>
@@ -227,37 +265,12 @@
             </div>
         </div>
     </section>
+
     <!-- what-we-do -->
     <section class="what-we-do">
         <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-3">
-                    <div class="what-we-do-inner">
-                        <div class="service-icon">
-                            <img src="images/icon-1.png" alt="">
-                        </div>
-                        <h4>3D Modeling & <br> Design</h4>
-                        <p>Cras dictum diam tortor el impero magna imperdiet a sodales.</p>
-                        <div class="read-btn">
-                            <a href="#" class="read-more">Read More <span class="btn-icon"><i
-                                        class="fa-solid fa-right-long"></i></span></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3">
-                    <div class="what-we-do-inner">
-                        <div class="service-icon">
-                            <img src="images/icon-2.png" alt="">
-                        </div>
-                        <h4>Mechanical Engineering Solutions</h4>
-                        <p>Cras dictum diam tortor el impero magna imperdiet a sodales.</p>
-                        <div class="read-btn">
-                            <a href="#" class="read-more">Read More <span class="btn-icon"><i
-                                        class="fa-solid fa-right-long"></i></span></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 ">
+            <div class="row g-4">
+                <div class="col-lg-6 col-md-12 col-12 order-lg-3 order-1 mb-2 mb-lg-0">
                     <div class="about-us-inner">
                         <h5>WHAT WE DO</h5>
                         <h2>Explore the comprehensive range of services we offer.</h2>
@@ -269,14 +282,12 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="row mt-4">
-                <div class="col-lg-3">
-                    <div class="what-we-do-inner">
+                <div class="col-lg-3 col-md-6 col-12 order-lg-1 order-2">
+                    <div class="what-we-do-inner h-100">
                         <div class="service-icon">
-                            <img src="images/icon-3.png" alt="">
+                            <img src="images/icon-1.png" alt="">
                         </div>
-                        <h4>Product <br> Prototyping</h4>
+                        <h4>3D Modeling & <br class="d-none d-lg-block"> Design</h4>
                         <p>Cras dictum diam tortor el impero magna imperdiet a sodales.</p>
                         <div class="read-btn">
                             <a href="#" class="read-more">Read More <span class="btn-icon"><i
@@ -284,8 +295,36 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-3">
-                    <div class="what-we-do-inner">
+                <div class="col-lg-3 col-md-6 col-12 order-lg-2 order-3">
+                    <div class="what-we-do-inner h-100">
+                        <div class="service-icon">
+                            <img src="images/icon-2.png" alt="">
+                        </div>
+                        <h4>Mechanical Engineering Solutions</h4>
+                        <p>Cras dictum diam tortor el impero magna imperdiet a sodales.</p>
+                        <div class="read-btn">
+                            <a href="#" class="read-more">Read More <span class="btn-icon"><i
+                                        class="fa-solid fa-right-long"></i></span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4 mt-1 mt-lg-3">
+                <div class="col-lg-3 col-md-6 col-12">
+                    <div class="what-we-do-inner h-100">
+                        <div class="service-icon">
+                            <img src="images/icon-3.png" alt="">
+                        </div>
+                        <h4>Product <br class="d-none d-lg-block"> Prototyping</h4>
+                        <p>Cras dictum diam tortor el impero magna imperdiet a sodales.</p>
+                        <div class="read-btn">
+                            <a href="#" class="read-more">Read More <span class="btn-icon"><i
+                                        class="fa-solid fa-right-long"></i></span></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-12">
+                    <div class="what-we-do-inner h-100">
                         <div class="service-icon">
                             <img src="images/icon-4.png" alt="">
                         </div>
@@ -297,12 +336,12 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-3">
-                    <div class="what-we-do-inner">
+                <div class="col-lg-3 col-md-6 col-12">
+                    <div class="what-we-do-inner h-100">
                         <div class="service-icon">
                             <img src="images/icon-5.png" alt="">
                         </div>
-                        <h4>Reverse <br> Engineering</h4>
+                        <h4>Reverse <br class="d-none d-lg-block"> Engineering</h4>
                         <p>Cras dictum diam tortor el impero magna imperdiet a sodales.</p>
                         <div class="read-btn">
                             <a href="#" class="read-more">Read More <span class="btn-icon"><i
@@ -310,8 +349,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-3">
-                    <div class="what-we-do-inner">
+                <div class="col-lg-3 col-md-6 col-12">
+                    <div class="what-we-do-inner h-100">
                         <div class="service-icon">
                             <img src="images/icon-6.png" alt="">
                         </div>
@@ -326,12 +365,13 @@
             </div>
         </div>
     </section>
+
     <!-- vision-sec -->
     <section class="vision-sec">
         <div class="container-fluid">
             <div class="vision-content">
                 <div class="row justify-content-center align-items-center">
-                    <div class="col-lg-8 text-center">
+                    <div class="col-lg-8 col-md-10 col-12 text-center">
                         <div class="vision-inner">
                             <h2>Ready to Bring Your Vision to Life? Contact Us Today!</h2>
                             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque et convallis
@@ -344,13 +384,15 @@
                     </div>
                 </div>
             </div>
+        </div>
     </section>
+
     <!-- our-work-sec -->
-    <section class="our-work">'
+    <section class="our-work">
         <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-5">
-                    <div class="about-us-inner">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-5 col-md-12 col-12 mb-lg-0 mb-2">
+                    <div class="about-us-inner h-100 d-flex flex-column justify-content-center">
                         <h5>WHAT WE DO</h5>
                         <h2>Explore the comprehensive range of services we offer.</h2>
                         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque et convallis ligula, at
@@ -361,10 +403,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-3">
-                    <div class="our-work-inner">
+                <div class="col-lg-3 col-md-6 col-12">
+                    <div class="our-work-inner h-100">
                         <div class="work-banner">
-                            <img src="images/work-1.png" alt="">
+                            <img src="images/work-1.png" alt="3D Modeling">
                         </div>
                         <div class="work-content">
                             <h4>3D Modeling in Progress</h4>
@@ -376,41 +418,42 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4">
-                    <div class="work-img">
-                        <img src="images/work-2.png" alt="">
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="work-img h-100">
+                        <img src="images/work-2.png" alt="Work sample 2">
                     </div>
                 </div>
             </div>
-            <div class="row mt-4">
-                <div class="col-lg-3">
+            <div class="row g-4 mt-1 mt-lg-3">
+                <div class="col-lg-3 col-md-6 col-12">
                     <div class="work-img">
-                        <img src="images/work-3.png" alt="">
+                        <img src="images/work-3.png" alt="Work sample 3">
                     </div>
                 </div>
-                <div class="col-lg-3">
+                <div class="col-lg-3 col-md-6 col-12">
                     <div class="work-img">
-                        <img src="images/work-4.png" alt="">
+                        <img src="images/work-4.png" alt="Work sample 4">
                     </div>
                 </div>
-                <div class="col-lg-3">
+                <div class="col-lg-3 col-md-6 col-12">
                     <div class="work-img">
-                        <img src="images/work-5.png" alt="">
+                        <img src="images/work-5.png" alt="Work sample 5">
                     </div>
                 </div>
-                <div class="col-lg-3">
+                <div class="col-lg-3 col-md-6 col-12">
                     <div class="work-img">
-                        <img src="images/work-6.png" alt="">
+                        <img src="images/work-6.png" alt="Work sample 6">
                     </div>
                 </div>
             </div>
+        </div>
     </section>
 
     <!-- testimonials -->
     <section class="testi-sec">
         <div class="container-fluid">
             <div class="row justify-content-center align-items-center">
-                <div class="col-lg-4 text-center">
+                <div class="col-lg-6 col-md-8 col-12 text-center">
                     <div class="testi-inner">
                         <h5>TESTIMONIALS</h5>
                         <h3>What Our Clients Say</h3>
@@ -419,8 +462,6 @@
                     </div>
                 </div>
             </div>
-
-
 
             <section class="testimonial-section">
                 <div class="swiper mySwiper">
@@ -441,14 +482,14 @@
                             </p>
                             <div class="profile-inner">
                                 <div class="profile">
-                                    <img src="images/testi-1.png" alt="user" />
+                                    <img src="images/testi-1.png" alt="Ian Smith" />
                                     <div>
                                         <h4>Ian Smith</h4>
                                         <span>Customer</span>
                                     </div>
                                 </div>
                                 <div class="quotes">
-                                    <img src="images/quotes.png" alt="">
+                                    <img src="images/quotes.png" alt="Quote">
                                 </div>
                             </div>
                         </div>
@@ -469,14 +510,14 @@
                             </p>
                             <div class="profile-inner">
                                 <div class="profile">
-                                    <img src="images/testi-2.png" alt="user" />
+                                    <img src="images/testi-2.png" alt="J. Cadmore" />
                                     <div>
                                         <h4>J. Cadmore</h4>
                                         <span>Customer</span>
                                     </div>
                                 </div>
                                 <div class="quotes">
-                                    <img src="images/quotes.png" alt="">
+                                    <img src="images/quotes.png" alt="Quote">
                                 </div>
                             </div>
                         </div>
@@ -497,14 +538,14 @@
                             </p>
                             <div class="profile-inner">
                                 <div class="profile">
-                                    <img src="images/testi-3.png" alt="user" />
+                                    <img src="images/testi-3.png" alt="Sarah Lawrence" />
                                     <div>
                                         <h4>Sarah Lawrence</h4>
                                         <span>Customer</span>
                                     </div>
                                 </div>
                                 <div class="quotes">
-                                    <img src="images/quotes.png" alt="">
+                                    <img src="images/quotes.png" alt="Quote">
                                 </div>
                             </div>
                         </div>
@@ -525,14 +566,14 @@
                             </p>
                             <div class="profile-inner">
                                 <div class="profile">
-                                    <img src="images/testi-4.png" alt="user" />
+                                    <img src="images/testi-4.png" alt="Diana Mathews" />
                                     <div>
                                         <h4>Diana Mathews</h4>
                                         <span>Customer</span>
                                     </div>
                                 </div>
                                 <div class="quotes">
-                                    <img src="images/quotes.png" alt="">
+                                    <img src="images/quotes.png" alt="Quote">
                                 </div>
                             </div>
                         </div>
@@ -551,14 +592,14 @@
                                 sedam, facilisis fermentum.”</p>
                            <div class="profile-inner">
                                 <div class="profile">
-                                    <img src="images/testi-1.png" alt="user" />
+                                    <img src="images/testi-1.png" alt="Ian Smith" />
                                     <div>
                                         <h4>Ian Smith</h4>
                                         <span>Customer</span>
                                     </div>
                                 </div>
                                 <div class="quotes">
-                                    <img src="images/quotes.png" alt="">
+                                    <img src="images/quotes.png" alt="Quote">
                                 </div>
                             </div>
                         </div>
@@ -569,68 +610,71 @@
         </div>
     </section>
 
+    <!-- input-sec -->
     <section class="input-sec">
         <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="input">
-                        <input type="text"  name="" id="" placeholder="Subscribe now to receive special promotions">  <a class="submit-btn" href="">Subscribe</a>
-                    </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-12">
+                    <form class="input" onsubmit="event.preventDefault();">
+                        <input type="email" name="email" id="newsletterEmail" placeholder="Subscribe now to receive special promotions" aria-label="Subscribe email">
+                        <button type="submit" class="submit-btn">Subscribe</button>
+                    </form>
                 </div>
             </div>
         </div>
     </section>
+
     <!-- footer -->
-     <footer class="footer">
+    <footer class="footer">
         <div class="container-fluid">
             <div class="footer-top">
-                <div class="row">
-                    <div class="col-lg-3">
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6 col-12">
                         <div class="footer-inner">
                             <div class="footer-logo">
-                                <img src="images/header-logo.png" alt="">
+                                <a href="#"><img src="images/header-logo.png" alt="Logo"></a>
                             </div>
                             <p>Lorem ipsum dolor sit amet consec tetur sed adipis elit ut elit el tellus, luctus neci ullam em corper mattiso amatug.</p>
                             <div class="footer-social">
                                 <ul class="footer-list">
-                                    <li><a href=""><i class="fa-brands fa-facebook-f"></i></a></li>
-                                    <li><a href=""><i class="fa-brands fa-x-twitter"></i></a></li>
-                                    <li><a href=""><i class="fa-brands fa-instagram"></i></a></li>
+                                    <li><a href="" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                    <li><a href="" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a></li>
+                                    <li><a href="" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
                                 </ul>
                             </div>
                         </div>
                     </div>
-                    <div class="offset-lg-1  col-lg-2">
+                    <div class="offset-lg-1 col-lg-2 col-md-6 col-12">
                         <div class="quick-links">
                             <h4>Quick Links</h4>
                             <ul class="footer-menu">
-                                <li><a href=""><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Home</a></li>
-                                <li><a href=""><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> About Us</a></li>
-                                <li><a href=""><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Services</a></li>
-                                <li><a href=""><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Portfolio</a></li>
-                                <li><a href=""><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Contact Us</a></li>
+                                <li><a href="#"><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Home</a></li>
+                                <li><a href="#"><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> About Us</a></li>
+                                <li><a href="#"><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Services</a></li>
+                                <li><a href="#"><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Portfolio</a></li>
+                                <li><a href="#"><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Contact Us</a></li>
                             </ul>
                         </div>
                     </div>
-                    <div class="  col-lg-3">
+                    <div class="col-lg-3 col-md-6 col-12">
                         <div class="quick-links">
                             <h4>Services</h4>
                             <ul class="footer-menu">
-                                <li><a href=""><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> 3D Modeling & Design</a></li>
-                                <li><a href=""><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Custom Mechanical Solutions</a></li>
-                                <li><a href=""><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Product Prototyping</a></li>
-                                <li><a href=""><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> CAD Drafting & Detailing</a></li>
-                                <li><a href=""><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Reverse Engineering</a></li>
+                                <li><a href="#"><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> 3D Modeling & Design</a></li>
+                                <li><a href="#"><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Custom Mechanical Solutions</a></li>
+                                <li><a href="#"><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Product Prototyping</a></li>
+                                <li><a href="#"><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> CAD Drafting & Detailing</a></li>
+                                <li><a href="#"><span class="footer-right"><i class="fa-solid fa-arrow-right"></i></span> Reverse Engineering</a></li>
                             </ul>
                         </div>
                     </div>
-                    <div class="  col-lg-3">
+                    <div class="col-lg-3 col-md-6 col-12">
                         <div class="quick-links">
                             <h4>Information</h4>
                             <ul class="footer-menu">
-                                <li><a href=""><img src="images/location.png" alt="">Lorem ipsum dolor sit amet</a></li>
-                                <li><a href=""><img src="images/phone.png" alt="">123-456-789-0</a></li>
-                                <li><a href=""><img src="images/mail.png" alt=""> Product Prototyping</a></li>          
+                                <li><a href="#"><img src="images/location.png" alt="">Lorem ipsum dolor sit amet</a></li>
+                                <li><a href="tel:1234567890"><img src="images/phone.png" alt="">123-456-789-0</a></li>
+                                <li><a href="mailto:info@example.com"><img src="images/mail.png" alt=""> Product Prototyping</a></li>          
                             </ul>
                         </div>
                     </div>
@@ -638,7 +682,7 @@
             </div>
             <div class="footer-bottom">
                 <div class="row justify-content-center align-items-center">
-                    <div class="col-lg-4 text-center">
+                    <div class="col-lg-4 col-12 text-center">
                         <div class="copyright">
                             <p>Copyright 2025 © All Right Reserved</p>
                         </div>
@@ -646,8 +690,7 @@
                 </div>
             </div>
         </div>
-     </footer>
-
+    </footer>
 
     <script src="https://code.jquery.com/jquery-3.6.3.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>

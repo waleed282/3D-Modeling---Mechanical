@@ -1,33 +1,1003 @@
-@media only screen and (min-width: 100px) and (max-width: 1920px) {}
-@media only screen and (min-width: 100px) and (max-width: 1550px) {
-   body {
-    zoom: .8;
-}
-}
-@media only screen and (min-width: 100px) and (max-width: 1366px) {
-}
-@media only screen and (min-width: 100px) and (max-width: 1200px) {
-body {
-    zoom: .7;
-}
-}
-@media only screen and (min-width: 100px) and (max-width: 1023px) {
-    body {
-        zoom: .6;
-    }
-}
-@media only screen and (min-width: 100px) and (max-width: 991px) {
+/* ==========================================================================
+   Responsive Stylesheet for 3D Modeling & Mechanical Solutions
+   Supports: Large Desktops, Laptops, Tablets (Portrait/Landscape), iPads,
+             and Mobile Devices (iOS/Android/Foldables)
+   ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. Base Mobile Navigation Components
+   -------------------------------------------------------------------------- */
+.mobile-nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 44px;
+  height: 44px;
+  padding: 10px 8px;
+  background: transparent;
+  border: 1px solid var(--c2);
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 1050;
+  transition: all 0.3s ease;
 }
-@media only screen and (min-width: 100px) and (max-width: 767px) {
 
-
+.mobile-nav-toggle:hover,
+.mobile-nav-toggle:focus {
+  background: rgba(43, 230, 251, 0.1);
+  outline: none;
 }
-@media only screen and (min-width: 100px) and (max-width: 475px) {
 
+.hamburger-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--c2);
+  border-radius: 2px;
+  transition: all 0.3s ease;
 }
-@media only screen and (min-width: 100px) and (max-width: 450px) {}
-@media only screen and (min-width: 100px) and (max-width: 375px) {
 
+/* Mobile Drawer Overlay & Container */
+.mobile-nav-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 99999;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0.35s ease;
 }
-@media only screen and (min-width: 100px) and (max-width: 350px) {}
+
+.mobile-nav-drawer.active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobile-nav-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.mobile-nav-drawer.active .mobile-nav-overlay {
+  opacity: 1;
+}
+
+.mobile-nav-content {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 82%;
+  max-width: 340px;
+  height: 100%;
+  background: #0a0a0a;
+  border-left: 1px solid rgba(43, 230, 251, 0.3);
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-nav-drawer.active .mobile-nav-content {
+  transform: translateX(0);
+}
+
+.mobile-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-logo img {
+  max-height: 38px;
+  width: auto;
+}
+
+.mobile-nav-close {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: var(--c1);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mobile-nav-close:hover {
+  background: var(--c2);
+  color: var(--c3);
+  border-color: var(--c2);
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 35px 0;
+}
+
+.mobile-nav-list li a {
+  font-family: var(--f1);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--c1);
+  letter-spacing: 1px;
+  display: block;
+  padding: 8px 0;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.mobile-nav-list li a:hover,
+.mobile-nav-list li a:active {
+  color: var(--c2);
+  transform: translateX(6px);
+}
+
+.mobile-nav-social {
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-nav-social .social-list {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+body.mobile-nav-open {
+  overflow: hidden;
+}
+
+/* Form input base styling helper */
+.input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.input button.submit-btn {
+  border: none;
+  cursor: pointer;
+  outline: none;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--c3);
+  font-family: var(--f1);
+  background: var(--c2);
+  padding: 16px 55px;
+  border-radius: 100px;
+  margin: 0px 0px 0px 20px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.input button.submit-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   2. Extra Large Screens / Standard Desktops (max-width: 1399.98px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1399.98px) {
+  .container-fluid {
+    padding: 0 80px;
+  }
+
+  .hero-content h1 {
+    font-size: 48px;
+  }
+
+  ul.list-items {
+    gap: 25px;
+    font-size: 17px;
+  }
+
+  ul.social-list {
+    gap: 20px;
+  }
+
+  .quality-inner {
+    padding: 25px 35px;
+  }
+
+  section.quality-sec {
+    padding: 110px 0;
+  }
+
+  .counter-box h2 {
+    font-size: 64px;
+  }
+
+  .counter-box p {
+    font-size: 22px;
+  }
+
+  .what-we-do-inner {
+    padding: 35px 30px;
+  }
+
+  .vision-inner h2 {
+    font-size: 44px;
+  }
+
+  .vision-content {
+    padding: 70px 40px;
+  }
+
+  .footer-top {
+    padding: 80px 45px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Small Laptops / Large Tablets Landscape (max-width: 1199.98px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199.98px) {
+  .container-fluid {
+    padding: 0 45px;
+  }
+
+  section.banner-sec {
+    padding-top: 110px;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+
+  .hero-content p {
+    font-size: 18px;
+    padding: 16px 0;
+  }
+
+  ul.list-items {
+    gap: 16px;
+    font-size: 15px;
+  }
+
+  ul.social-list {
+    gap: 12px;
+  }
+
+  .quality-inner {
+    padding: 22px 20px;
+    gap: 14px;
+  }
+
+  .model-content h3 {
+    font-size: 19px;
+  }
+
+  .model-content p {
+    font-size: 14px;
+  }
+
+  .about-us-inner h2 {
+    font-size: 34px;
+  }
+
+  .about-us-inner p {
+    font-size: 17px;
+  }
+
+  .accordion-flush .accordion-item .accordion-button {
+    font-size: 20px;
+    padding: 14px 24px;
+  }
+
+  section.counter-section {
+    padding: 80px 0;
+  }
+
+  .counter-box h2 {
+    font-size: 52px;
+  }
+
+  .counter-box p {
+    font-size: 18px;
+  }
+
+  .what-we-do-inner {
+    padding: 28px 22px;
+  }
+
+  .what-we-do-inner h4 {
+    font-size: 20px;
+  }
+
+  .what-we-do-inner p {
+    font-size: 15px;
+  }
+
+  .vision-inner h2 {
+    font-size: 38px;
+  }
+
+  .vision-inner p {
+    font-size: 17px;
+  }
+
+  .vision-content {
+    padding: 60px 30px;
+  }
+
+  .work-content h4 {
+    font-size: 19px;
+  }
+
+  .work-content p {
+    font-size: 14px;
+  }
+
+  .testi-inner h3 {
+    font-size: 34px;
+  }
+
+  .input input {
+    width: 72%;
+    padding: 12px 24px;
+  }
+
+  .input button.submit-btn,
+  a.submit-btn {
+    padding: 14px 40px;
+  }
+
+  .footer-top {
+    padding: 60px 30px;
+    margin: 70px 0;
+  }
+
+  .quick-links h4 {
+    font-size: 22px;
+  }
+
+  ul.footer-menu li a {
+    font-size: 17px;
+    line-height: 38px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Tablets Portrait / iPad (max-width: 991.98px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .container-fluid {
+    padding: 0 30px;
+  }
+
+  header.main-header {
+    padding-top: 20px;
+  }
+
+  .header-logo img {
+    max-height: 42px;
+    width: auto;
+  }
+
+  .mobile-nav-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  section.banner-sec {
+    padding-top: 50px;
+  }
+
+  .hero-content {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+    line-height: 1.25;
+  }
+
+  .hero-content p {
+    font-size: 17px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .banner-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  a.ml-3 {
+    margin-left: 0;
+  }
+
+  .hero-img {
+    text-align: center;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  section.quality-sec {
+    padding: 60px 0;
+  }
+
+  .quality-inner {
+    padding: 24px 22px;
+    border-radius: 20px;
+    height: 100%;
+  }
+
+  .about-us-inner {
+    text-align: left;
+  }
+
+  .about-us-inner h2 {
+    font-size: 32px;
+    padding: 15px 0;
+  }
+
+  .about-us-inner p {
+    font-size: 16px;
+  }
+
+  .about-btn {
+    margin-top: 25px;
+  }
+
+  .about-accordian {
+    margin-top: 10px;
+  }
+
+  .accordion-flush .accordion-item .accordion-button {
+    font-size: 19px;
+    padding: 14px 22px;
+    border-radius: 50px !important;
+  }
+
+  .accordion-body {
+    padding: 16px 20px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  section.counter-section {
+    padding: 60px 0;
+  }
+
+  .counter-box {
+    text-align: center;
+  }
+
+  .counter-box h2 {
+    font-size: 48px;
+  }
+
+  .counter-box p {
+    font-size: 17px;
+  }
+
+  section.what-we-do {
+    padding: 30px 0;
+  }
+
+  .what-we-do-inner {
+    border-radius: 20px;
+    padding: 28px 24px;
+    height: 100%;
+  }
+
+  section.vision-sec {
+    padding: 60px 0;
+  }
+
+  .vision-content {
+    border-radius: 24px;
+    padding: 50px 25px;
+  }
+
+  .vision-inner h2 {
+    font-size: 32px;
+  }
+
+  .vision-inner p {
+    font-size: 16px;
+    padding: 15px 0;
+  }
+
+  section.our-work {
+    padding: 30px 0;
+  }
+
+  .our-work-inner,
+  .work-img {
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .work-img img {
+    border-radius: 20px;
+  }
+
+  .work-content {
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+  }
+
+  section.testi-sec {
+    padding: 60px 0;
+  }
+
+  .testi-inner {
+    padding-bottom: 35px;
+  }
+
+  .testi-inner h3 {
+    font-size: 32px;
+    padding: 12px 0;
+  }
+
+  .testi-inner p {
+    font-size: 16px;
+  }
+
+  .swiper-slide {
+    padding: 40px 20px;
+    border-radius: 20px;
+  }
+
+  section.input-sec {
+    padding: 30px 0;
+  }
+
+  .input {
+    gap: 15px;
+  }
+
+  .input input {
+    flex: 1;
+    width: auto;
+    padding: 14px 25px;
+    font-size: 16px;
+  }
+
+  .input button.submit-btn,
+  a.submit-btn {
+    margin: 0;
+    flex-shrink: 0;
+    padding: 14px 35px;
+  }
+
+  .footer-top {
+    padding: 50px 25px;
+    margin: 50px 0;
+    border-radius: 16px;
+  }
+
+  .footer-inner p {
+    font-size: 16px;
+  }
+
+  .quick-links h4 {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  ul.footer-menu li a {
+    font-size: 16px;
+    line-height: 36px;
+  }
+
+  .copyright p {
+    font-size: 15px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Mobile Phones & Phablets (max-width: 767.98px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .container-fluid {
+    padding: 0 20px;
+  }
+
+  header.main-header {
+    padding-top: 15px;
+  }
+
+  .header-logo img {
+    max-height: 36px;
+  }
+
+  section.banner-sec {
+    padding-top: 40px;
+  }
+
+  .hero-content h1 {
+    font-size: 31px;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+    padding: 12px 0 20px 0;
+  }
+
+  .banner-btn {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    gap: 12px;
+  }
+
+  a.primary-btn,
+  a.secondary-btn {
+    width: 100%;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 16px;
+    display: inline-block;
+  }
+
+  .hero-img {
+    max-width: 100%;
+    margin-top: 15px;
+  }
+
+  section.quality-sec {
+    padding: 45px 0;
+  }
+
+  .quality-inner {
+    padding: 20px 18px;
+    gap: 15px;
+  }
+
+  .model-content h3 {
+    font-size: 18px;
+  }
+
+  .model-content p {
+    font-size: 14px;
+  }
+
+  .about-us-inner h5,
+  .testi-inner h5 {
+    font-size: 16px;
+  }
+
+  .about-us-inner h2 {
+    font-size: 27px;
+  }
+
+  .about-us-inner p {
+    font-size: 15px;
+  }
+
+  .accordion-flush .accordion-item .accordion-button {
+    font-size: 17px;
+    padding: 12px 20px;
+    border-radius: 40px !important;
+  }
+
+  section.counter-section {
+    padding: 45px 0;
+  }
+
+  .counter-box h2 {
+    font-size: 40px;
+  }
+
+  .counter-box p {
+    font-size: 15px;
+  }
+
+  .what-we-do-inner {
+    padding: 24px 20px;
+  }
+
+  .what-we-do-inner h4 {
+    font-size: 19px;
+  }
+
+  a.view-all-btn {
+    font-size: 16px;
+    padding: 10px 28px;
+    display: inline-block;
+  }
+
+  section.vision-sec {
+    padding: 45px 0;
+  }
+
+  .vision-content {
+    padding: 40px 18px;
+    border-radius: 20px;
+  }
+
+  .vision-inner h2 {
+    font-size: 26px;
+  }
+
+  .vision-inner p {
+    font-size: 15px;
+  }
+
+  .work-content h4 {
+    font-size: 18px;
+  }
+
+  .work-content p {
+    font-size: 13px;
+  }
+
+  section.testi-sec {
+    padding: 45px 0;
+  }
+
+  .testi-inner h3 {
+    font-size: 27px;
+  }
+
+  .testi-inner p {
+    font-size: 15px;
+  }
+
+  .swiper-slide {
+    padding: 30px 18px;
+    border-radius: 18px;
+  }
+
+  .swiper-slide p {
+    font-size: 13px;
+  }
+
+  /* Newsletter Stack */
+  .input {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .input input {
+    width: 100%;
+    padding: 13px 20px;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .input input::placeholder {
+    font-size: 14px;
+  }
+
+  .input button.submit-btn,
+  a.submit-btn {
+    width: 100%;
+    padding: 13px 25px;
+    font-size: 16px;
+    text-align: center;
+    margin: 0;
+  }
+
+  .footer-top {
+    padding: 40px 18px;
+    margin: 40px 0;
+    border-radius: 14px;
+  }
+
+  .footer-inner p {
+    font-size: 15px;
+    padding: 15px 0;
+  }
+
+  .quick-links h4 {
+    font-size: 20px;
+  }
+
+  ul.footer-menu li a {
+    font-size: 15px;
+    line-height: 34px;
+  }
+
+  .copyright p {
+    font-size: 14px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Small Mobile Phones (max-width: 575.98px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .container-fluid {
+    padding: 0 16px;
+  }
+
+  .hero-content h1 {
+    font-size: 27px;
+  }
+
+  .banner-btn {
+    max-width: 100%;
+  }
+
+  .quality-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 16px;
+  }
+
+  .model-img {
+    margin-bottom: 5px;
+  }
+
+  .counter-box h2 {
+    font-size: 34px;
+  }
+
+  .counter-box p {
+    font-size: 13px;
+  }
+
+  .about-us-inner h2 {
+    font-size: 24px;
+  }
+
+  .accordion-flush .accordion-item .accordion-button {
+    font-size: 16px;
+    padding: 12px 16px;
+    border-radius: 35px !important;
+  }
+
+  .vision-inner h2 {
+    font-size: 23px;
+  }
+
+  .testi-inner h3 {
+    font-size: 24px;
+  }
+
+  .profile h4 {
+    font-size: 15px;
+  }
+
+  .profile span {
+    font-size: 11px;
+  }
+
+  .profile img {
+    width: 44px;
+  }
+
+  .quotes img {
+    max-width: 32px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Extra Small Mobile Phones (max-width: 380px) - iPhone SE, Galaxy Fold
+   -------------------------------------------------------------------------- */
+@media (max-width: 380px) {
+  .container-fluid {
+    padding: 0 12px;
+  }
+
+  .hero-content h1 {
+    font-size: 23px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+
+  a.primary-btn,
+  a.secondary-btn {
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+
+  .quality-inner {
+    padding: 16px 14px;
+  }
+
+  .model-content h3 {
+    font-size: 16px;
+  }
+
+  .model-content p {
+    font-size: 13px;
+  }
+
+  .about-us-inner h2 {
+    font-size: 22px;
+  }
+
+  .accordion-flush .accordion-item .accordion-button {
+    font-size: 15px;
+    padding: 10px 14px;
+  }
+
+  .counter-box h2 {
+    font-size: 28px;
+  }
+
+  .counter-box p {
+    font-size: 12px;
+  }
+
+  .what-we-do-inner {
+    padding: 18px 14px;
+  }
+
+  .what-we-do-inner h4 {
+    font-size: 17px;
+  }
+
+  .vision-inner h2 {
+    font-size: 20px;
+  }
+
+  .testi-inner h3 {
+    font-size: 22px;
+  }
+
+  .input input::placeholder {
+    font-size: 12px;
+  }
+
+  .input button.submit-btn,
+  a.submit-btn {
+    font-size: 14px;
+    padding: 11px 18px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Landscape Orientation for Mobile Devices
+   -------------------------------------------------------------------------- */
+@media (max-height: 550px) and (orientation: landscape) {
+  section.banner-sec {
+    padding-top: 30px;
+  }
+
+  .mobile-nav-content {
+    padding: 20px 20px;
+  }
+
+  .mobile-nav-list {
+    margin: 15px 0;
+    gap: 10px;
+  }
+
+  .mobile-nav-list li a {
+    font-size: 16px;
+    padding: 4px 0;
+  }
+
+  .mobile-nav-social {
+    padding-top: 15px;
+  }
+}
